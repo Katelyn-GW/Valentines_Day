@@ -1,0 +1,358 @@
+/* Reset and box sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background: #111;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 0;
+}
+
+/* Comic strip container */
+.comic-strip {
+    display: flex;
+    flex-direction: column;
+    width: 70vw;
+    gap: 1.5vh;
+    padding: 10px 0;
+}
+
+/* Rows with 2 panels */
+.row {
+    display: flex;
+    gap: 1.5vw;
+}
+
+/* Panel base styling */
+.panel {
+    flex: 1;
+    border: 2px solid black;
+    background: white;
+    position: relative;
+    min-height: 150px;
+}
+
+/* Large bottom panel */
+.panel.large {
+    min-height: 250px;
+}
+
+/* Images stick to bottom */
+.panel img {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Rain container */
+.panel .rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Raindrops */
+.panel .rain span {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 10px;
+    background: rgba(11, 11, 11, 0.8);
+    animation: fall linear infinite;
+}
+
+/* Raindrop positions & timings */
+.panel .rain span:nth-child(1) { left: 5%; animation-duration: 0.8s; }
+.panel .rain span:nth-child(2) { left: 15%; animation-duration: 1s; animation-delay: 0.2s; }
+.panel .rain span:nth-child(3) { left: 25%; animation-duration: 0.9s; animation-delay: 0.4s; }
+.panel .rain span:nth-child(4) { left: 35%; animation-duration: 1.1s; animation-delay: 0.1s; }
+.panel .rain span:nth-child(5) { left: 45%; animation-duration: 0.7s; animation-delay: 0.3s; }
+.panel .rain span:nth-child(6) { left: 55%; animation-duration: 1s; animation-delay: 0.5s; }
+.panel .rain span:nth-child(7) { left: 65%; animation-duration: 0.9s; animation-delay: 0.2s; }
+.panel .rain span:nth-child(8) { left: 75%; animation-duration: 1.2s; animation-delay: 0.4s; }
+.panel .rain span:nth-child(9) { left: 85%; animation-duration: 0.8s; animation-delay: 0.6s; }
+.panel .rain span:nth-child(10) { left: 95%; animation-duration: 1s; animation-delay: 0.3s; }
+
+/* Raindrop animation */
+@keyframes fall {
+    0% { top: -20px; opacity: 0.8; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Panel 2 pink glow behind everything */
+#panel2::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    width: 200px;          /* Bigger width */
+    height: 100px;         /* Make it circular */
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,105,180,0.7) 0%, rgba(255,105,180,0.0) 40%);
+    filter: blur(10px);    /* Softer, more diffused */
+    z-index: 0;
+}
+
+/* Panel 2: rain in front */
+#panel2 .rain { z-index: 2; }
+/* Panel 2 image stays on top */
+#panel2 img { z-index: 2; }
+
+/* Panel 3 background pink glow */
+#panel3 {
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.694) 0%, rgb(246, 244, 246) 20%);
+}
+
+/* Sun bouncing */
+#panel3 .sun {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background: rgb(249, 249, 155);
+    border-radius: 50%;
+    box-shadow: 0 0 15px 5px rgba(255,105,180,0.6);
+    animation: bounce 10s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    25%  { transform: translateY(-15px); }
+    50%  { transform: translateY(0); }
+    75%  { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Panel 3 image stays on top */
+#panel3 img { z-index: 2; }
+
+/* Panel 4 pink background */
+#panel4 {
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.694) 0%, rgb(246, 244, 246) 40%);
+}
+
+/* Panel 4 typewriter box */
+#panel4 .typewriter {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 10px 15px;
+    border: 2px solid #fff;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 5px;
+    z-index: 2;
+    width: max-content;
+    animation: typing 3s steps(18) 1 forwards, blink 0.75s step-end infinite;
+}
+
+@keyframes typing { from { width: 0; } to { width: 180px; } }
+@keyframes blink { 0%,100% { border-right-color: transparent; } 50% { border-right-color: #fff; } }
+#panel4 .typewriter::after { content: '|'; margin-left:2px; animation: blink 0.75s step-end infinite; }
+
+/* Panels 5 & 6 pink background */
+#panel5, #panel6 {
+    background: radial-gradient(circle, rgba(240, 116, 178, 0.809) 0%, rgb(246, 244, 246) 65%);
+}
+
+/* Panel 5 bubble (top-left): "Oh look, the sunshine is here" */
+#panel5 .typewriter-top-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px 15px;
+    border: 2px solid #fff;
+    background: rgba(0,0,0,0.3);
+    color: #050505;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 5px;
+    z-index: 2;
+    animation: typing-top-left 3s steps(26) 1 forwards, blink-top-left 0.75s step-end infinite;
+    width: max-content;
+}
+
+@keyframes typing-top-left { from { width: 0; } to { width: 240px; } }
+@keyframes blink-top-left { 0%,100% { border-right-color: transparent; } 50% { border-right-color: #fff; } }
+#panel5 .typewriter-top-left::after { content:'|'; margin-left:2px; animation: blink-top-left 0.75s step-end infinite; }
+
+/* Panel 6 bubble: "You're my sunshine" */
+#panel6 .shared-bubble {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 10px 15px;
+    border: 2px solid #fff;
+    background: rgba(0,0,0,0.3);
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 5px;
+    z-index: 2;
+    animation: typing-shared 3s steps(16) 1 forwards, blink-shared 0.75s step-end infinite;
+    width: max-content;
+}
+
+@keyframes typing-shared { from { width: 0; } to { width: 180px; } }
+@keyframes blink-shared { 0%,100% { border-right-color: transparent; } 50% { border-right-color: #fff; } }
+#panel6 .shared-bubble::after { content:'|'; margin-left:2px; animation: blink-shared 0.75s step-end infinite; }
+
+/* Panel 7 pulsing pink background */
+#panel7 {
+    background: rgba(255,105,180,0.6);
+    animation: pulse-bg 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-bg {
+    0% { background-color: rgba(255,105,180,0.5); }
+    50% { background-color: rgba(255,105,180,0.8); }
+    100% { background-color: rgba(255,105,180,0.5); }
+}
+
+/* Hearts container in panel 7 */
+#panel7 .hearts {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+/* Heart emojis */
+#panel7 .hearts span {
+    position: absolute;
+    top: -20px;
+    font-size: 20px;
+    animation: fall-heart linear infinite;
+}
+
+#panel7 .hearts span:nth-child(1) { left: 5%; animation-duration: 2.5s; animation-delay: 0s; }
+#panel7 .hearts span:nth-child(2) { left: 20%; animation-duration: 3.2s; animation-delay: 0.4s; }
+#panel7 .hearts span:nth-child(3) { left: 40%; animation-duration: 2.8s; animation-delay: 0.6s; }
+#panel7 .hearts span:nth-child(4) { left: 60%; animation-duration: 3.1s; animation-delay: 0.2s; }
+#panel7 .hearts span:nth-child(5) { left: 75%; animation-duration: 2.9s; animation-delay: 0.5s; }
+#panel7 .hearts span:nth-child(6) { left: 30%; animation-duration: 3.3s; animation-delay: 0.7s; }
+#panel7 .hearts span:nth-child(7) { left: 50%; animation-duration: 2.7s; animation-delay: 0.1s; }
+#panel7 .hearts span:nth-child(8) { left: 85%; animation-duration: 3s; animation-delay: 0.3s; }
+#panel7 .hearts span:nth-child(9) { left: 10%; animation-duration: 2.6s; animation-delay: 0.2s; }
+#panel7 .hearts span:nth-child(10){ left: 90%; animation-duration: 3.2s; animation-delay: 0.4s; }
+
+@keyframes fall-heart {
+    0%   { top: -20px; transform: translateX(0); opacity: 1; }
+    25%  { transform: translateX(5px); }
+    50%  { transform: translateX(-5px); }
+    75%  { transform: translateX(5px); }
+    100% { top: 100%; transform: translateX(0); opacity: 0; }
+}
+
+/* === MEDIA QUERIES FOR MOBILE === */
+@media screen and (max-width: 1024px) {
+    .comic-strip { width: 90vw; }
+    .panel { min-height: 140px; }
+    .panel.large { min-height: 220px; }
+    #panel4 .typewriter,
+    #panel5 .typewriter-top-left,
+    #panel6 .shared-bubble {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .row { flex-direction: column; gap: 2vh; }
+    .comic-strip { width: 95vw; }
+    .panel { min-height: 130px; }
+    .panel.large { min-height: 200px; }
+    #panel4 .typewriter,
+    #panel5 .typewriter-top-left,
+    #panel6 .shared-bubble {
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body { padding: 10px 0; }
+    .comic-strip { width: 98vw; gap: 1vh; }
+    .panel { min-height: 120px; }
+    .panel.large { min-height: 180px; }
+    #panel4 .typewriter,
+    #panel5 .typewriter-top-left,
+    #panel6 .shared-bubble {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+    .panel img {
+        max-width: 85%;
+        max-height: 85%;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .comic-strip { width: 100vw; gap: 0.5vh; }
+    .panel { min-height: 100px; }
+    .panel.large { min-height: 150px; }
+    #panel4 .typewriter,
+    #panel5 .typewriter-top-left,
+    #panel6 .shared-bubble {
+        font-size: 9px;
+        padding: 5px 8px;
+    }
+    .panel img {
+        max-width: 80%;
+        max-height: 80%;
+    }
+}
+.valentine-banner {
+    width: 100%;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 40px;
+    color: #ff69b4;
+    font-weight: bold;
+    padding: 30px 10px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Make it responsive */
+@media screen and (max-width: 1024px) {
+    .valentine-banner { font-size: 35px; padding: 25px 10px; }
+}
+@media screen and (max-width: 768px) {
+    .valentine-banner { font-size: 30px; padding: 20px 10px; }
+}
+@media screen and (max-width: 480px) {
+    .valentine-banner { font-size: 24px; padding: 15px 5px; }
+}
+@media screen and (max-width: 320px) {
+    .valentine-banner { font-size: 20px; padding: 10px 5px; }
+}
